@@ -82,7 +82,7 @@ def get_aws_session(profile_name: str, region_name: str):
         return boto3.Session()
 
 def collect_deployable_files(root_dir: Path):
-    exclude_dirs = {".git", ".idea", ".agents", ".github", ".junie", ".venv", "scratch", "__pycache__", "node_modules", "dist", "build"}
+    exclude_dirs = {".git", ".idea", ".agents", ".github", ".githooks", ".venv", "scratch", "__pycache__", "node_modules", "dist", "build"}
     exclude_files = {".DS_Store", "README.md", "AGENTS.md", "ARCHITECTURE.md", ".editorconfig", ".gitattributes", ".gitignore", "requirements.txt"}
 
     files = []

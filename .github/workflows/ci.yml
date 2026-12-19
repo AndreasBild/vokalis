@@ -2,17 +2,25 @@ name: CI Web & Security Verification
 
 on:
   push:
-    branches: [ main, "feature/**", "fix/**", "chore/**", "perf/**" ]
+    branches: [ main, "feat/**", "feature/**", "fix/**", "chore/**", "perf/**" ]
   pull_request:
     branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   validate-and-audit:
     name: Code Quality, Security & Schema Verification
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v7

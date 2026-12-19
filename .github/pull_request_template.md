@@ -23,10 +23,10 @@
 - [ ] Accessible form bindings (`<label for="...">` or `aria-label`/`aria-labelledby`).
 - [ ] CSS design tokens (`var(--...)`) used exclusively; zero raw hardcoded hex colors in components.
 
-### 2. Branch Isolation, Model Selection & Token Efficiency
-- [ ] Changes originated from a dedicated topic branch (`feature/*`, `fix/*`, `chore/*`, `perf/*`). Base branch is `main`.
+### 2. Branch Isolation & Token Efficiency
+- [ ] Changes originated from a dedicated topic branch (`feat/*`, `feature/*`, `fix/*`, `chore/*`, `perf/*`). Base branch is `main`.
 - [ ] Commits follow Conventional Commits formatting with surgical, token-efficient diffs.
-- [ ] Appropriate model tier utilized (Gemini 3.8 Flash default for web tasks, Pro/Thinking reserved for deep architecture).
+- [ ] Lifecycle guards (`.agents/hooks.json`) and quality checks passed without bypassing protections.
 
 ### 3. Healthcare Domain & Legal Compliance (DSGVO / TMG)
 - [ ] Zero remote fonts / zero remote CDNs (system font stack or local self-hosted assets).

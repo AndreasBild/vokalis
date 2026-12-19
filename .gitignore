@@ -33,7 +33,6 @@ out/
 *.bak
 
 ### AI Agents, Analysis & Scratchpads ###
-.junie/
 .qodana/
 scratch/
 
