@@ -46,8 +46,12 @@ vokalis/
 ├── .editorconfig              # Editor-Formatierung (UTF-8, LF, 2 Spaces)
 ├── .gitattributes             # Line-Ending & Binary Normalisierung
 ├── .gitignore                 # Ignorierte Dateien (OS, IDE, .env, .venv, Scratchpads)
+├── .geminiignore              # Kanonische AI-Kontext-Ausschlüsse
 ├── .agents/
-│   └── rules/                 # Modulare Workspace-Regeln
+│   ├── hooks.json             # Deterministische SessionStart & PreToolUse Guards
+│   ├── rules/                 # Glob-getriggerte Domain-Regeln (Schema, DSGVO, Deploy)
+│   ├── scripts/               # session-start.sh & pre-tool-guard.sh
+│   └── skills/                # On-Demand Skills (test, git/pr, html, schema, context)
 ├── .github/
 │   ├── dependabot.yml         # Wöchentliche Dependabot-Updates
 │   ├── pull_request_template.md # PR Review-Checkliste (A11y, Performance, SEO)
@@ -108,8 +112,8 @@ python3 -m venv .venv
 
 ## 🤖 AI Agent Governance & Richtlinien
 
-Für die Zusammenarbeit mit AI-Agenten (Antigravity, Rope, Jules) gelten strenge Qualitätsstandards:
-* **Workflow & Rollen:** siehe [`AGENTS.md`](file:///Users/andreasbild/IdeaProjects/vokalis/AGENTS.md).
-* **Technische Spezifikation:** siehe [`ARCHITECTURE.md`](file:///Users/andreasbild/IdeaProjects/vokalis/ARCHITECTURE.md).
-* **PR-Checkliste:** siehe [`.github/pull_request_template.md`](file:///Users/andreasbild/IdeaProjects/vokalis/.github/pull_request_template.md).
-* **Automatisierter PR-Workflow:** AI-Agenten erstellen Pull Requests autonom über [`scripts/create_pr.py`](file:///Users/andreasbild/IdeaProjects/vokalis/scripts/create_pr.py).
+Für die Zusammenarbeit mit AI-Agenten (Antigravity) gelten strenge Qualitätsstandards:
+* **Workflow & Rollen:** siehe [`AGENTS.md`](AGENTS.md).
+* **Technische Spezifikation:** siehe [`ARCHITECTURE.md`](ARCHITECTURE.md).
+* **PR-Checkliste:** siehe [`.github/pull_request_template.md`](.github/pull_request_template.md).
+* **Automatisierter PR-Workflow:** AI-Agenten erstellen Pull Requests über `gh pr create` oder [`scripts/create_pr.py`](scripts/create_pr.py).

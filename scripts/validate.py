@@ -22,7 +22,7 @@ def run_secret_scan() -> bool:
     ]
     leaks = []
     for root, dirs, files in os.walk("."):
-        dirs[:] = [d for d in dirs if d not in {".git", ".venv", "__pycache__", ".idea", ".junie"}]
+        dirs[:] = [d for d in dirs if d not in {".git", ".venv", "__pycache__", ".idea"}]
         for file in files:
             if file.endswith((".png", ".webp", ".ico", ".woff2", ".svg.br", ".html.br", ".css.br", ".js.br")):
                 continue

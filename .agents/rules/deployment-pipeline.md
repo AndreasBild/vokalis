@@ -1,3 +1,9 @@
+---
+trigger: glob
+globs: "scripts/deploy.py,sw.js,manifest.json,.github/workflows/*"
+description: "AWS S3/CloudFront deployment invariants: Brotli quality 11 pre-compression, Cache-Control headers, and CloudFront invalidation."
+---
+
 # AWS S3 & CloudFront Deployment Pipeline
 
 ## 1. Automated Deployment Invariants

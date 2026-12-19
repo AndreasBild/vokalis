@@ -1,3 +1,9 @@
+---
+trigger: glob
+globs: "index.html,sitemap.xml,robots.txt"
+description: "Healthcare/Logopädie domain terminology and Schema.org JSON-LD (MedicalBusiness, MedicalClinic, FAQPage) invariants."
+---
+
 # Domain Integrity & Healthcare Schema Guidelines
 
 ## 1. Healthcare & Speech Therapy Domain Model

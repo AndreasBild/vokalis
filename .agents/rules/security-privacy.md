@@ -1,3 +1,9 @@
+---
+trigger: glob
+globs: "*.html,js/*.js,css/*.css,scripts/*.py"
+description: "DSGVO/TMG compliance (zero remote fonts/CDNs/trackers), XSS escapeHtml() sanitization, CSP headers, and secret isolation."
+---
+
 # Security, Privacy & German Regulatory Compliance (DSGVO / TMG)
 
 ## 1. Healthcare Privacy & GDPR / DSGVO Compliance

@@ -1,32 +1,19 @@
 ---
 name: optimize-context
-description: Self-auditing routine to detect rule bloat, audit context budgets, prune obsolete rules, and adapt to new model releases.
+description: Audit agent context budgets, eliminate rule bloat, run /learn improvements, and align setup with Antigravity Orchestrator, hooks, and cross-repo skill sharing.
 ---
 
-# Optimize Context & Rule Audit Skill
+# Context Optimization & Recursive Self-Improvement Skill
 
-## Overview
-Periodic maintenance routine to audit root kernel size, prevent rule bloat, verify prompt token budgets, and adjust model tier configurations.
+## 1. Context Budget & Hygiene Audit
+1. **Root Kernel Budget:** Keep `AGENTS.md` strictly **<= 35 lines** (~400 tokens) with universal invariants only — zero duplicated skill router tables.
+2. **Glob-Triggered Rules (`.agents/rules/*.md`):** Keep 3 focused rules with YAML `trigger: glob` frontmatter (`domain-integrity.md`, `security-privacy.md`, `deployment-pipeline.md`).
+3. **Progressive Skills (`.agents/skills/*/SKILL.md`):** Keep 5 distinct, non-overlapping skills (`git-pr-workflow`, `html-development`, `optimize-context`, `schema-verification`, `test-suite`).
+4. **Deterministic Hooks (`.agents/hooks.json`):**
+   - `SessionStart` (`./scripts/session-start.sh`): Live git branch and dirty-file summary once per session.
+   - `PreToolUse` (`./scripts/pre-tool-guard.sh`): Blocks `main` edits/commits/pushes, secret read/write/staging, `git add .`, and `.venv/` or archive reads.
+5. **Ignore Parity:** Keep `.geminiignore` aligned with `.gitignore` (secrets, `.venv/`, compressed archives).
 
-## 1. Kernel Budget Audit
-* **Line & Token Threshold:**
-  - Verify that the root `AGENTS.md` stays around ~35 lines (< 400 tokens).
-  - Any procedural execution guides, code snippets, or extensive examples added to `AGENTS.md` must be extracted into `.agents/rules/` or dedicated `.agents/skills/`.
-* **Verification Command:**
-  ```bash
-  wc -l AGENTS.md
-  ```
-  Ensure line count remains $\le 40$.
-
-## 2. Rule & Skill Bloat Detection
-* **Redundancy Check:** Scan `.agents/rules/` and `.agents/skills/` for overlapping instructions or conflicting constraints.
-* **Progressive Disclosure:** Ensure heavy operational workflows (e.g. deployments, complete checklists, schema contracts) are referenced via the Progressive Skill Router rather than loaded unconditionally into root context.
-* **Dead Code / Stale Guides:** Remove deprecated practices, dead URLs, or legacy configurations.
-
-## 3. Subagent Context Offloading Audit
-* Confirm that verbose operations (e.g., full-page scrapes, massive CI/CD log parsing) are delegated to subagents returning executive memos rather than flooding the main agent context.
-
-## 4. Model Tier Adaptation
-* Review model capabilities and update the Dynamic Model Tier matrix when newer model versions are released:
-  - Verify if Tier 1 (e.g., Flash/Medium) can handle expanded reasoning tasks.
-  - Reserve Tier 2 (Pro/Thinking) strictly for complex architectural refactoring and ambiguous system design.
+## 2. Recursive Self-Improvement (`/learn`) & Execution Patterns
+- Route 1-line absolute invariants to `AGENTS.md`, glob-scoped contracts to `.agents/rules/`, procedures to `.agents/skills/`, and hard blocks to `.agents/hooks.json`.
+- Use Antigravity **Orchestrator** (plan/execute split across Gemini 4 Neon/Carbon & Hydrogen) for multi-step features, `invoke_subagent` for broad audits, and `.agents/skills.json` `inherits` for cross-project skill sharing.

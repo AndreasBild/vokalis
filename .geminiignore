@@ -7,6 +7,8 @@
 .env
 .env.*
 !.env.example
+*.pem
+*.p12
 
 # IDE & OS caches
 .idea/
@@ -18,7 +20,6 @@ Thumbs.db
 *.log
 
 # Analysis & temporary agent artifacts
-.junie/
 .qodana/
 scratch/
 __pycache__/

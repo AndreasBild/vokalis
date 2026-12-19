@@ -39,7 +39,7 @@
 
 ## 3. Design System & CSS Custom Properties
 
-The styling architecture in [`css/style.css`](file:///Users/andreasbild/IdeaProjects/vokalis/css/style.css) is organized around systematic tokens:
+The styling architecture in [`css/style.css`](css/style.css) is organized around systematic tokens:
 
 ### 3.1 Color Palette
 * **Primary Brand (Teal):** `--primary: #0f766e`, `--primary-light: #14b8a6`, `--primary-lighter: #2dd4bf`, `--primary-dark: #115e59`, `--primary-darkest: #134e4a`, `--primary-subtle: #f0fdfa`
@@ -117,13 +117,13 @@ index.html
    - `Referrer-Policy: strict-origin-when-cross-origin`
 3. **Secret Isolation:**
    - Credentials reside in `.env` (git-ignored).
-   - Automated secret-scanning step in CI workflow ([`.github/workflows/ci.yml`](file:///Users/andreasbild/IdeaProjects/vokalis/.github/workflows/ci.yml)).
+   - Automated secret-scanning step in CI workflow ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
 ---
 
 ## 6. AWS S3 & CloudFront Deployment Pipeline
 
-### 6.1 Automation Script ([`scripts/deploy.py`](file:///Users/andreasbild/IdeaProjects/vokalis/scripts/deploy.py))
+### 6.1 Automation Script ([`scripts/deploy.py`](scripts/deploy.py))
 * **Brotli Quality 11:** Encodes text files to `.br` in-memory and uploads to S3 with `Content-Encoding: br`.
 * **Payload Reduction:** Consistently achieves **> 80% compression** (121 KB -> 23.8 KB).
 * **MIME Types & Cache Headers:** Configures appropriate MIME types and immutable caching headers for static assets.
@@ -133,8 +133,9 @@ index.html
 ```bash
 # Standard deployment (uses .env or environment variables):
 .venv/bin/python scripts/deploy.py
+```
 
-### 6.3 Pull Request Automation ([`scripts/create_pr.py`](file:///Users/andreasbild/IdeaProjects/vokalis/scripts/create_pr.py))
+### 6.3 Pull Request Automation ([`scripts/create_pr.py`](scripts/create_pr.py))
 * Automatically creates GitHub Pull Requests targeting `main` from current topic branches.
 * Resolves GitHub authorization tokens seamlessly from environment (`GITHUB_TOKEN`) or macOS keychain credential helper.
 * Enforces `.github/pull_request_template.md` quality checklists across agent workflows.
@@ -144,5 +145,5 @@ index.html
 ## 7. SEO, PWA & Discovery
 
 * **Structured Data:** Embedded Schema.org `MedicalBusiness` / `MedicalClinic` JSON-LD.
-* **Sitemap & Robots:** Validated [`sitemap.xml`](file:///Users/andreasbild/IdeaProjects/vokalis/sitemap.xml) and [`robots.txt`](file:///Users/andreasbild/IdeaProjects/vokalis/robots.txt).
-* **PWA Support:** Validated [`manifest.json`](file:///Users/andreasbild/IdeaProjects/vokalis/manifest.json) and scalable SVG favicon ([`assets/icons/favicon.svg`](file:///Users/andreasbild/IdeaProjects/vokalis/assets/icons/favicon.svg)).
+* **Sitemap & Robots:** Validated [`sitemap.xml`](sitemap.xml) and [`robots.txt`](robots.txt).
+* **PWA Support:** Validated [`manifest.json`](manifest.json) and scalable SVG favicon ([`assets/icons/favicon.svg`](assets/icons/favicon.svg)).
